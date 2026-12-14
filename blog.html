@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Praise Tornubari Emmanuel</title>
+<meta name="claude:search" content="Blog page of a personal website listing letters from her Substack newsletter on confidence, money, health and betting on yourself, with links to read each one and to subscribe.">
+<meta name="description" content="Letters by Praise Tornubari Emmanuel on confidence, money, health and helping women win in life.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf4f1,#1a0b10);--ink:light-dark(#2a1118,#f6e9ea);--soft:light-dark(#6f4a52,#d3b4ba);--bur:#5c1a2b;--pink:#e9709e;--blush:light-dark(#f3d3d6,#3a1520);--card:light-dark(#fff,#24111a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0 0 .5em}
+a{color:inherit}
+nav{position:sticky;top:0;z-index:5;background:var(--bur);color:#fbeef0;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav b{font-family:"Playfair Display",serif;font-size:19px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--bur);color:#fbeef0;padding:clamp(36px,6vw,72px) max(5vw,16px)}
+header h1{font-size:clamp(36px,6vw,58px);color:#fff}
+header p{color:#f3d3d6;max-width:36em;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;margin:0 10px 10px 0}
+.btn.fill{background:var(--pink);border-color:var(--pink);color:#2a0d16}
+main{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.post{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--blush);text-decoration:none}
+.post img{width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:14px;background:var(--blush)}
+.post time{color:var(--pink);font-weight:600;font-size:14px}
+.post h2{font-size:clamp(22px,3vw,28px);margin:4px 0 6px}
+.post p{margin:0;color:var(--soft)}
+.post:hover h2{text-decoration:underline}
+@media(max-width:640px){.post{grid-template-columns:1fr}}
+footer{background:#3e0f1b;color:#d9b9c0;text-align:center;font-size:14px;padding:22px 16px}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b><a href="index.html" style="text-decoration:none">Praise Tornubari Emmanuel</a></b><a href="index.html#with-me">Work with me</a><a href="index.html#speaking">Speaking</a><a href="blog.html">Blog</a><a href="index.html#contact">Contact</a></div></nav>
+<header><div class="wrap">
+  <h1>Letters on winning in life</h1>
+  <p>Honest letters about confidence, money, health and betting on yourself. I publish them on Substack, and every new one appears here.</p>
+  <a class="btn fill" href="https://tornubari.substack.com/subscribe">Subscribe free</a><a class="btn" href="https://substack.com/@praiseemmanuel2">Read my notes</a>
+</div></header>
+<main><div class="wrap" id="list"></div></main>
+<footer>© <span id="yr"></span> Praise Tornubari Emmanuel · Lisbon, Portugal</footer>
+<script>
+{
+const fallback=[{"title":"How to Bet on Yourself and Become the Main Character of Your Life","link":"https://tornubari.substack.com/p/how-to-bet-on-yourself-and-become","date":"2026-12-08","subtitle":"Six things I learned about taking my life into my own hands","image":""}];
+const show=list=>{document.getElementById('list').innerHTML=list.map(p=>`<a class="post" href="${p.link}">${p.image?`<img src="${p.image}" alt="" loading="lazy">`:'<span></span>'}<div><time>${new Date(p.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</time><h2>${p.title}</h2><p>${p.subtitle||''}</p></div></a>`).join('')};
+fetch('posts.json').then(r=>r.ok?r.json():Promise.reject()).then(show).catch(()=>show(fallback));
+document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
